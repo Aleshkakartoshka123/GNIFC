@@ -1,0 +1,241 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f3f5f9;
+    color: #263247;
+}
+
+/* Шапка */
+
+header {
+    background-color: #263b5e;
+    color: white;
+    padding: 22px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Навигация */
+
+nav {
+    background-color: white;
+    padding: 12px 25px;
+    border-bottom: 1px solid #e5e9f0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f0f3f8;
+    color: #34445e;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav button:hover {
+    background-color: #dce6f5;
+    color: #234b80;
+}
+
+/* Основная область */
+
+main {
+    padding: 25px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.page {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e5e9f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(30, 50, 80, 0.04);
+}
+
+/* Заголовки */
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    font-size: 23px;
+    color: #263b5e;
+}
+
+h3 {
+    margin-top: 28px;
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: #34445e;
+}
+
+/* Карточки статистики */
+
+.statistics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.statistics div {
+    background-color: #f8faff;
+    border: 1px solid #e3eaf5;
+    border-radius: 9px;
+    padding: 18px;
+    min-width: 180px;
+    flex: 1;
+}
+
+.statistics h3 {
+    font-size: 14px;
+    font-weight: normal;
+    color: #697991;
+    margin-top: 0;
+}
+
+.statistics p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #263b5e;
+    margin-bottom: 0;
+}
+
+/* Таблицы */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+th, td {
+    border-bottom: 1px solid #e8ecf2;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    background-color: #f3f6fb;
+    color: #34445e;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #f8faff;
+}
+
+/* Кнопки */
+
+button {
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Выбор периода */
+
+.chart-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.chart-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #697991;
+}
+
+input[type="date"],
+select {
+    padding: 9px 11px;
+    border: 1px solid #d5dce7;
+    border-radius: 6px;
+    background-color: white;
+    color: #263247;
+}
+
+.chart-filters button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #315d96;
+    color: white;
+    cursor: pointer;
+}
+
+.chart-filters button:hover {
+    background-color: #244a7b;
+}
+
+canvas {
+    display: block;
+    width: 800px;
+    max-width: 100%;
+    height: 280px;
+    margin: 10px 0 25px;
+    background-color: #fff;
+    border: 1px solid #d5dce7;
+    border-radius: 6px;
+}
+
+/* Скрытые страницы */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 700px) {
+    main {
+        padding: 12px;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    .statistics div {
+        min-width: 100%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}

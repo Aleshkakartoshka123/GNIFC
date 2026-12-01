@@ -2,6 +2,7 @@ from models.receipt import Item,Receipt
 import random
 import json
 from datetime import datetime
+from kafka import KafkaProducer
 
 users = [1001,1002,1003,1004,1005]
 
@@ -10,8 +11,24 @@ organizations = [
                 {"id":2, "name":"Иванов","legal_form":"ИП"}]
 PaymentType = ["Наличные","Карта"]
 
-required_receipt_fields = ["Id", "User", "OrganizationId", "Organization", "LegalForm", "InvoiceId", "InvoiceType", "PaymentType", "CheckSum", "CreatedAt" ,"Items"]
+required_receipt_fields = [
+    "Id",
+    "User",
+    "OrganizationId",
+    "Organization",
+    "LegalForm",
+    "InvoiceId",
+    "InvoiceType",
+    "InvoiceSum",
+    "PaymentType",
+    "CheckSum",
+    "CreatedAt",
+    "Items"
+]
 
+producer = KafkaProducer(
+    bootstrap_servers="localhost:9092"
+)
     
 for i in range(5):
 
@@ -33,8 +50,18 @@ for i in range(5):
     selected_products = random.sample(products,3)
     
    
-    receipt = Receipt (receipt_id=i+1,user_id=a, items=selected_products, organization_id=b["id"],organization=b["name"],legal_form=b["legal_form"],payment_type=c,
-                       created_at=created__at, invoice_id=88301 + i, invoice_type=d)
+    receipt = Receipt(
+    receipt_id=random.randint(100000, 999999999),
+    user_id=a,
+    items=selected_products,
+    organization_id=b["id"],
+    organization=b["name"],
+    legal_form=b["legal_form"],
+    payment_type=c,
+    created_at=created__at,
+    invoice_id=88301 + i,
+    invoice_type=d
+)
     
 
     print (f"{receipt.legal_form} {receipt.organization}\nID Организации: {receipt.organization_id}" )
@@ -61,7 +88,10 @@ for i in range(5):
 
     print("Тип чека:", "Валидный" if e == 1  else "Невалидный")
     print ("Кол-во:", "Валидный" if f == 1  else "Невалидный")
+    invoice_sum = round(random.uniform(1000, 5000), 2)
+
     receipt_data = {
+        "InvoiceSum": invoice_sum,
         "Id": receipt.receipt_id,
         "User": receipt.user_id,
         "OrganizationId": receipt.organization_id,
@@ -103,6 +133,7 @@ for i in range(5):
     print(type(receipt_data["Items"][0]["Name"]))
     print(type(receipt_data["Items"]))
     json_data = json.dumps(receipt_data, ensure_ascii=False, indent=4)
+    producer.send("receipts-topic",value=json_data.encode("utf-8"))
     print(json_data)
 
 
@@ -145,6 +176,12 @@ for i in range(5):
             print("InvoiceType - int")
         else:
             print("Не верный тип данных (InvoiceType)")
+            is_valid = False
+
+        if isinstance(receipt_data["InvoiceSum"], (int, float)):
+            print("InvoiceSum - число")
+        else:
+            print("Неверный тип данных InvoiceSum")
             is_valid = False
 
 
@@ -294,6 +331,9 @@ for i in range(5):
         print("ИТОГ: ЧЕК ВАЛИДНЫЙ")
     else:
         print ("ИТОГ: ЧЕК НЕВАЛИДНЫЙ")
+
+producer.flush()
+producer.close()
 
     
 

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ККТ — Аналитическая система</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Аналитическая система ККТ</h1>
+    </header>
+
+    <nav>
+        <button onclick="showPage('dashboard')">Главная</button>
+        <button onclick="showPage('valid')">Валидные чеки</button>
+        <button onclick="showPage('invalid')">Невалидные чеки</button>
+        <button onclick="showPage('products')">Товары</button>
+        <button onclick="showPage('settings')">Настройки</button>
+    </nav>
+
+    <main>
+
+
+<section id="dashboard" class="page">
+    <h2>Главная страница</h2>
+
+    <div class="statistics">
+        <div>
+            <h3>Выручка за сегодня</h3>
+            <p id="revenue">Загрузка...</p>
+            <small id="revenue-change"></small>
+        </div>
+
+        <div>
+            <h3>Количество чеков</h3>
+            <p id="receipt-count">Загрузка...</p>
+            <small id="receipt-count-change"></small>
+        </div>
+
+        <div>
+            <h3>Средний чек</h3>
+            <p id="average-receipt">Загрузка...</p>
+            <small id="average-receipt-change"></small>
+        </div>
+
+        <div>
+            <h3>Уникальные покупатели</h3>
+            <p id="customers">Загрузка...</p>
+            <small id="customers-change"></small>
+        </div>
+    </div>
+
+    <h3>Статистика по способам оплаты</h3>
+    <div id="payments">Загрузка...</div>
+
+    <h3>Продажи по категориям</h3>
+    <div id="categories">Загрузка...</div>
+
+    <h3>Сравнение продаж по годам</h3>
+
+    <div class="chart-filters">
+        <label>
+            Начало периода:
+            <input type="date" id="sales-start-date">
+        </label>
+
+        <label>
+            Конец периода:
+            <input type="date" id="sales-end-date">
+        </label>
+
+        <button onclick="loadYearComparison()">Показать</button>
+    </div>
+
+    <canvas id="sales-chart" width="800" height="300"></canvas>
+
+    <h3>Месячная аналитика</h3>
+
+   <div class="chart-filters">
+    <label>
+        Выберите месяц:
+        <select id="monthly-period">
+            <option value="2026-01">Январь 2026</option>
+            <option value="2026-02">Февраль 2026</option>
+            <option value="2026-03">Март 2026</option>
+            <option value="2026-04">Апрель 2026</option>
+            <option value="2026-05">Май 2026</option>
+            <option value="2026-06">Июнь 2026</option>
+            <option value="2026-07">Июль 2026</option>
+            <option value="2026-08">Август 2026</option>
+            <option value="2026-09">Сентябрь 2026</option>
+            <option value="2026-10">Октябрь 2026</option>
+            <option value="2026-11">Ноябрь 2026</option>
+            <option value="2026-12" selected>Декабрь 2026</option>
+        </select>
+    </label>
+
+    <button onclick="loadMonthlyAnalytics()">Показать</button>
+</div>
+
+    <h3>Средний чек по дням</h3>
+    <canvas id="monthly-average-chart" width="800" height="280"></canvas>
+
+    <h3>Количество чеков по дням</h3>
+    <canvas id="monthly-count-chart" width="800" height="280"></canvas>
+
+
+<h3>Процент валидных чеков за последние два месяца</h3>
+
+    <h3>Выручка по способам оплаты</h3>
+    <canvas id="payments-chart" width="800" height="250"></canvas>
+
+    <h3>Продажи по категориям</h3>
+    <canvas id="categories-chart" width="800" height="250"></canvas>
+</section>
+
+
+    <section id="valid" class="page" hidden>
+        <h2>Валидные чеки</h2>
+
+        <div class="statistics">
+        <div>
+            <h3>Валидные чеки сегодня</h3>
+            <p id="valid-count-today">Загрузка...</p>
+        </div>
+
+        <div>
+            <h3>Невалидные чеки сегодня</h3>
+            <p id="invalid-count-today">Загрузка...</p>
+        </div>
+        </div>
+
+        <h3>Процент валидных чеков за последние два месяца</h3>
+        <canvas id="validity-chart" width="800" height="280"></canvas>
+
+        <h3>Реестр валидных чеков</h3>
+        <div id="valid-receipts"></div>
+    </section>
+
+        <section id="invalid" class="page" hidden>
+            <h2>Невалидные чеки</h2>
+            <div id="invalid-receipts"></div>
+        </section>
+
+        <section id="products" class="page" hidden>
+            <h2>Товары</h2>
+            <div id="products-list"></div>
+        </section>
+
+        <section id="settings" class="page" hidden>
+            <h2>Настройки</h2>
+            <p>Адрес API: <span id="api-address">http://127.0.0.1:8000</span></p>
+            <p>Статус подключения: <span id="connection-status">Проверка...</span></p>
+        </section>
+
+    </main>
+
+    <script src="script.js?v=2"></script>
+
+</body>
+</html>
